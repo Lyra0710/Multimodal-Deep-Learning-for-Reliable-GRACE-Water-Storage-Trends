@@ -39,6 +39,20 @@ scripts/
 tests/                           root workflow tests
 ```
 
+## Saved-model Streamlit demo
+
+The local Streamlit demo loads the project's saved LSTM, TCN, Transformer, and ConvLSTM checkpoints on CPU and generates predictions from prepared genuine test inputs; it does not train or fine-tune models. It provides a small live inference view with observed-versus-predicted values (or spatial maps for ConvLSTM) and a compact comparison of recorded final metrics. TCN weather-enabled variants are labeled as nowcasts where they use target-month driver observations.
+
+From the repository root, install the demo dependencies, run the preparation notebook once, then start Streamlit:
+
+```bash
+python -m pip install -r demo/requirements.txt
+jupyter notebook notebooks/Prepare_Demo_Data.ipynb
+streamlit run demo/app.py
+```
+
+The notebook reuses `data/external/p_t_tws_aligned_0.5deg_final.nc` when available; otherwise it attempts the documented Google Drive download and validates the expected dataset hash. The resulting compact files under `demo/artifacts/` are local-only and allow the demo to run without network access afterward.
+
 ## Work completed
 
 - GRACE-FO preprocessing, EDA, chronological split files, and a one-month persistence baseline.

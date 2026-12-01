@@ -16,3 +16,7 @@ notebooks/README_ConvLSTM.md
 scripts/__pycache__
 tests/__pycache__
 reports/convlstm_dataset_verification.md
+data/external/*
+!data/external/.gitkeep
+demo/artifacts/*
+!demo/artifacts/.gitkeep
